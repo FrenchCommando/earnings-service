@@ -1,0 +1,75 @@
+<html>
+<head>
+<meta name="color-scheme" content="light dark">
+<title>Earnings Service</title>
+<style>
+    body { font-family: monospace; max-width: 820px; margin: 20px auto; padding: 0 20px; }
+    h2 { margin-bottom: 4px; }
+    h4 { margin: 14px 0 4px 0; border-bottom: 1px solid #555; padding-bottom: 2px; }
+    input { font-family: monospace; padding: 3px 6px; margin: 2px; width: 100px; }
+    button { font-family: monospace; padding: 3px 10px; margin: 2px; cursor: pointer; }
+    a { color: #4a9eff; }
+    .row { margin: 3px 0; }
+    .quick { margin: 4px 0; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h2>Earnings Service</h2>
+
+<h4>Browse All</h4>
+<div class="row"><a href="/all">All earnings records</a></div>
+<div class="row"><a href="/tickers">Tracked tickers</a></div>
+<div class="row"><a href="/quarters">All quarters in database</a></div>
+<div class="row"><a href="/upcoming">Upcoming earnings</a></div>
+
+<h4>By Ticker</h4>
+<div class="row">
+    <input id="tickerInput" placeholder="e.g. AAPL" value="AAPL">
+    <button onclick="location='/ticker/'+document.getElementById('tickerInput').value">View</button>
+</div>
+<div class="quick">Quick:
+    <a href="/ticker/AAPL">AAPL</a> |
+    <a href="/ticker/MSFT">MSFT</a> |
+    <a href="/ticker/GOOGL">GOOGL</a> |
+    <a href="/ticker/AMZN">AMZN</a> |
+    <a href="/ticker/TSLA">TSLA</a>
+</div>
+
+<h4>By Quarter</h4>
+<div class="row">
+    <input id="quarterInput" placeholder="e.g. 2025Q1" value="2025Q1">
+    <button onclick="location='/quarter/'+document.getElementById('quarterInput').value">View</button>
+</div>
+<div class="quick">Quick:
+    <a href="/quarter/2025Q1">2025Q1</a> |
+    <a href="/quarter/2025Q2">2025Q2</a> |
+    <a href="/quarter/2025Q3">2025Q3</a> |
+    <a href="/quarter/2025Q4">2025Q4</a>
+</div>
+
+<h4>Single Entry</h4>
+<div class="row">
+    <input id="entryTicker" placeholder="Ticker" value="AAPL">
+    <input id="entryQuarter" placeholder="Quarter" value="2025Q1">
+    <button onclick="location='/entry/'+document.getElementById('entryTicker').value+'/'+document.getElementById('entryQuarter').value">Text</button>
+    <button onclick="location='/entry_json/'+document.getElementById('entryTicker').value+'/'+document.getElementById('entryQuarter').value">JSON</button>
+    <button onclick="location='/date/'+document.getElementById('entryTicker').value+'/'+document.getElementById('entryQuarter').value">Date only</button>
+</div>
+
+<h4>Manage Tickers</h4>
+<div class="row">
+    <input id="addTicker" placeholder="Ticker">
+    <button onclick="location='/add/'+document.getElementById('addTicker').value">Add &amp; fetch</button>
+</div>
+<div class="row">
+    <input id="removeTicker" placeholder="Ticker">
+    <button onclick="location='/remove/'+document.getElementById('removeTicker').value">Remove</button>
+</div>
+
+<h4>Operations</h4>
+<div class="row"><a href="/refresh">Refresh all tracked tickers</a></div>
+<div class="row"><a href="/health">Health check</a></div>
+
+</body>
+</html>

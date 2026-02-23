@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+db_secrets.json
+*.egg-info/
+dist/
+build/
