@@ -50,7 +50,10 @@ CREATE DATABASE earnings OWNER earnings_user;
 
 ### 2. Configure credentials
 
-Edit `db_secrets.json` (git-ignored) in the project root:
+Edit `db_secrets.json` in the project root. A template with default
+values is committed for reference, but the file is marked with
+`--assume-unchanged` so git will ignore your local edits (no risk of
+accidentally committing real credentials):
 
 ```json
 {
